@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API et données — École nationale des chartes – PSL</title>
+  <meta name="description" content="Catalogue des API et jeux de données de l'École nationale des chartes – PSL.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#resultats">Aller aux ressources</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="https://www.chartes.psl.eu/">
+        <img src="images/logos/enc-psl.svg" alt="École nationale des chartes – PSL" width="89" height="80">
+      </a>
+      <h1 class="site-header__title">API et données</h1>
+    </div>
+  </header>
+
+  <main class="container catalogue" id="contenu">
+    <form class="search" role="search" id="recherche">
+      <label class="search__label" for="search-input">Recherche</label>
+      <input class="search__input" id="search-input" name="q" type="search"
+             placeholder="Une recherche…" autocomplete="off" spellcheck="false">
+    </form>
+
+    <aside class="facets" aria-labelledby="facets-title">
+      <h2 class="visually-hidden" id="facets-title">Filtres</h2>
+      <div id="facets"></div>
+      <p class="facets__help">Plusieurs choix dans une même rubrique élargissent la sélection ; les rubriques se combinent entre elles.</p>
+      <button class="button" type="button" id="reset" disabled>Réinitialiser les filtres</button>
+    </aside>
+
+    <section class="results" id="resultats" aria-labelledby="results-title" tabindex="-1">
+      <div class="results__header">
+        <h2 class="visually-hidden" id="results-title">Ressources</h2>
+        <p class="results__count" id="results-count" role="status" aria-live="polite"></p>
+        <p class="results__notice" id="catalogue-notice" hidden></p>
+      </div>
+
+      <ul class="cards" id="cards"></ul>
+
+      <div class="empty" id="empty-state" hidden>
+        <p>Aucune ressource ne correspond à ces critères.</p>
+        <button class="button" type="button" id="reset-empty">Réinitialiser les filtres</button>
+      </div>
+
+      <p class="error" id="load-error" hidden>
+        Le catalogue n'a pas pu être chargé. Si la page est ouverte directement depuis le disque,
+        servez le dossier avec un serveur HTTP local.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="site-footer__links">
+        <li><span class="is-pending" title="Page en préparation">Mentions légales <small>(à venir)</small></span></li>
+        <li><a href="https://www.chartes.psl.eu/ecole/au-quotidien/contact">Contact</a></li>
+        <li><a href="https://www.huma-num.fr/">Huma-Num</a></li>
+      </ul>
+      <details class="credits">
+        <summary>Crédits iconographiques</summary>
+        <ul class="credits__list" id="credits-list"></ul>
+      </details>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <li class="card">
+      <article class="card__inner">
+        <div class="card__media"><img alt="" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <p class="card__category"></p>
+          <h3 class="card__title"></h3>
+          <p class="card__description"></p>
+          <div class="card__footer">
+            <span class="card__status"></span>
+            <ul class="card__badges"></ul>
+          </div>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

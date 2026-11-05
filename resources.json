@@ -1,0 +1,158 @@
+{
+  "notice": "Catalogue de démonstration : les fiches reprennent les exemples de la maquette. Descriptions et liens définitifs à venir.",
+  "facets": [
+    {
+      "id": "category",
+      "field": "category",
+      "label": "Catégories",
+      "options": [
+        { "value": "images", "label": "Images" },
+        { "value": "textes", "label": "Textes" },
+        { "value": "manifestes-iiif", "label": "Manifestes IIIF" },
+        { "value": "outils", "label": "Outils" },
+        { "value": "documentation", "label": "Documentation" }
+      ]
+    },
+    {
+      "id": "repository",
+      "field": "repositories",
+      "label": "Type de dépôt",
+      "options": [
+        { "value": "nakala", "label": "Nakala", "icon": "images/logos/nakala.svg" },
+        { "value": "github", "label": "GitHub / GitHub Pages", "icon": "images/logos/github.svg" },
+        { "value": "gitlab-huma-num", "label": "GitLab Huma-Num", "icon": "images/logos/gitlab.svg" }
+      ]
+    },
+    {
+      "id": "protocol",
+      "field": "protocols",
+      "label": "Protocole",
+      "options": [
+        { "value": "iiif", "label": "IIIF", "icon": "images/logos/iiif.svg" },
+        { "value": "dts", "label": "DTS", "icon": "images/logos/dots.svg" }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "cartulaires-textes",
+      "title": "Cartulaires",
+      "description": "Accès aux données des cartulaires de Notre-Dame.",
+      "category": "textes",
+      "repositories": [],
+      "protocols": ["dts"],
+      "url": null,
+      "image": {
+        "src": "images/cartulaires-carte-environs-paris.jpg",
+        "caption": "Carte des environs de Paris (détail)",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition des cartulaires",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/cartulaires/assets/images/logo_cartulaires.png"
+      }
+    },
+    {
+      "id": "dubourg-textes",
+      "title": "Dubourg",
+      "description": "Accès aux données des correspondances d'Antoine Dubourg.",
+      "category": "textes",
+      "repositories": [],
+      "protocols": ["dts"],
+      "url": null,
+      "image": {
+        "src": "images/dubourg-portrait-grave.jpg",
+        "caption": "Portrait gravé",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition Dubourg",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/dubourg/assets/images/logo_dubourg.png"
+      }
+    },
+    {
+      "id": "cartulaires-images",
+      "title": "Cartulaires",
+      "description": "Images des cartulaires de Notre-Dame.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "url": null,
+      "image": {
+        "src": "images/edit-de-nantes-1598.jpg",
+        "caption": "Édit de Nantes, avril 1598 (détail)",
+        "credit": "Archives nationales, d'après l'estampille visible sur le document",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/edits/assets/images/banner_edits.png"
+      }
+    },
+    {
+      "id": "nakalator",
+      "title": "Nakalator",
+      "description": "Outil pour verser les données dans Nakala.",
+      "category": "outils",
+      "repositories": ["github", "nakala"],
+      "protocols": ["iiif"],
+      "url": null,
+      "image": {
+        "src": "images/archives-nationales-galerie.jpg",
+        "caption": "Galerie de rayonnages d'archives",
+        "credit": "École nationale des chartes – PSL (crédit photographique à préciser)",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/testaments/assets/images/AN_galerie_Parlement.png"
+      }
+    },
+    {
+      "id": "cartulaires-manifestes-iiif",
+      "title": "Cartulaires",
+      "description": "Manifestes IIIF des cartulaires de Notre-Dame.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "url": null,
+      "image": {
+        "src": "images/carte-paris-detail.jpg",
+        "caption": "Carte de Paris et de ses environs (détail)",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition des cartulaires",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/cartulaires/assets/images/banner_cartulaires.png"
+      }
+    },
+    {
+      "id": "ducange-manifestes-iiif",
+      "title": "Ducange",
+      "description": "Manifestes IIIF du Ducange.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "url": null,
+      "image": {
+        "src": "images/ducange-glossarium-favre.jpg",
+        "caption": "Du Cange, Glossarium mediae et infimae latinitatis, édition Favre, dix volumes",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition du Ducange",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/ducange/assets/images/glossarium_favre_10vol.jpg"
+      }
+    },
+    {
+      "id": "dots-documentation",
+      "title": "DoTS",
+      "description": "Documentation de DoTS.",
+      "category": "documentation",
+      "repositories": ["github"],
+      "protocols": ["dts"],
+      "url": "https://dots-suite.github.io/dots_documentation/",
+      "image": {
+        "src": "images/formulaire-morchesne.jpg",
+        "caption": "Formulaire d'Odart Morchesne, « Table de ce present prothocolle » (détail)",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition des formulaires",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/formulaires/assets/images/logo_morchesne.png"
+      }
+    },
+    {
+      "id": "thunderdots-documentation",
+      "title": "Thunderdots",
+      "description": "Documentation de Thunderdots.",
+      "category": "documentation",
+      "repositories": ["github"],
+      "protocols": ["dts"],
+      "url": null,
+      "image": {
+        "src": "images/armorial-revel-montferrand.jpg",
+        "caption": "« La ville et chastiau de Montferrand », Armorial de Guillaume Revel (XVe siècle)",
+        "credit": "École nationale des chartes – PSL, visuel de l'édition de Montferrand",
+        "sourceUrl": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/montferrand/assets/images/couv_montferrand.jpg"
+      }
+    }
+  ]
+}
