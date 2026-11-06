@@ -13,9 +13,20 @@
   --radius: 14px;
   --container: 76rem;
 
+  /* Gabarit commun des pictogrammes (cartes et facettes) : les logos larges
+     comme DoTS sont réduits pour garder le même poids visuel que leurs voisins. */
+  --icon-height: 1.25rem;
+  --icon-max-width: 2.25rem;
+
   /* Décalage de la vignette derrière la carte (cf. maquette) */
   --card-offset-x: 3.25rem;
   --card-offset-y: 3.5rem;
+  --media-width: 48%;
+
+  /* Mise en avant d'une carte : écart entre l'image et la carte */
+  --spot-gap: 16px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 *,
@@ -28,9 +39,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Sur grand écran, la page tient dans la fenêtre : seule la liste des cartes défile. */
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 34rem;
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
@@ -99,6 +113,7 @@ a:hover {
 /* ---------- En-tête ---------- */
 
 .site-header {
+  flex: none;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -106,7 +121,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 4vw, 3rem);
-  padding-block: 1.25rem;
+  padding-block: 1rem;
 }
 
 .site-header__logo {
@@ -116,7 +131,7 @@ a:hover {
 }
 
 .site-header__logo img {
-  height: 4.5rem;
+  height: 4rem;
   width: auto;
 }
 
@@ -133,15 +148,16 @@ a:hover {
 
 .catalogue {
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(14rem, 1fr) 3fr;
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
     ".      search"
     "facets results";
-  align-content: start;
-  column-gap: clamp(2rem, 4vw, 4rem);
-  row-gap: 2rem;
-  padding-block: 2.5rem 4rem;
+  column-gap: clamp(2.25rem, 4vw, 4rem);
+  row-gap: 1.75rem;
+  padding-block: 1.75rem 0;
 }
 
 /* ---------- Recherche ---------- */
@@ -163,7 +179,8 @@ a:hover {
 .search__input {
   width: min(100%, 22rem);
   padding: 0.55rem 0.85rem;
-  font: inherit;
+  font-family: inherit;
+  font-size: max(1rem, 16px); /* jamais moins de 16 px (évite aussi le zoom automatique sur iOS) */
   color: inherit;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -178,10 +195,16 @@ a:hover {
 
 .facets {
   grid-area: facets;
+  min-height: 0;
+  overflow-y: auto;
+  margin-left: -0.35rem;
+  padding: 0.1rem 0.75rem 1.5rem 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c4 transparent;
 }
 
 .facet + .facet {
-  margin-top: 2rem;
+  margin-top: 1.6rem;
 }
 
 .facet__summary {
@@ -196,10 +219,13 @@ a:hover {
   display: none;
 }
 
-.facet__title {
+/* Titres de facettes et compteur de résultats partagent la même typographie */
+.facet__title,
+.results__count {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -253,14 +279,14 @@ a:hover {
 }
 
 .facet__options li + li {
-  margin-top: 0.35rem;
+  margin-top: 0.15rem;
 }
 
 .option {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding-block: 0.25rem;
+  padding-block: 0.2rem;
   cursor: pointer;
 }
 
@@ -273,11 +299,13 @@ a:hover {
   cursor: pointer;
 }
 
+/* Colonne d'icônes de largeur fixe pour aligner les libellés */
 .option__icon {
   flex: none;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: var(--icon-max-width);
+  height: var(--icon-height);
   object-fit: contain;
+  object-position: left center;
 }
 
 .option:hover .option__label {
@@ -285,10 +313,118 @@ a:hover {
   text-underline-offset: 0.18em;
 }
 
-.facets__help {
-  margin: 2rem 0 1rem;
-  font-size: 0.85rem;
+#facets {
+  margin-bottom: 1.6rem;
+}
+
+/* Double curseur « Dates extrêmes » : deux curseurs natifs superposés sur une piste */
+.range {
+  position: relative;
+  height: 1.75rem;
+  margin: 1.1rem 0.6rem 0.2rem;
+}
+
+.range__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: translateY(-50%);
+  background: var(--color-rule);
+  border-radius: 3px;
+}
+
+.range__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+
+.range__input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none; /* seules les poignées captent la souris */
+}
+
+.range__input--min {
+  z-index: 1;
+}
+
+.range__input:focus-visible {
+  outline: none;
+}
+
+.range__input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range__input::-moz-range-track {
+  background: transparent;
+}
+
+.range__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: calc((1.75rem - 1.1rem) / 2);
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range__input::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range__input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.range__input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.range__input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Intervalle sélectionné, lu d'un bloc : « 1300 – 1500 » */
+.range__values {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.range__sep {
   color: var(--color-muted);
+  font-weight: 400;
 }
 
 .button {
@@ -312,37 +448,69 @@ a:hover {
   cursor: default;
 }
 
-/* ---------- Résultats ---------- */
+/* ---------- Résultats : cadre fixe, liste défilante ---------- */
 
 .results {
   grid-area: results;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
 
 .results:focus {
   outline: none;
 }
 
-.results__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: 1.75rem;
+.results__count {
+  flex: none;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--color-rule);
 }
 
-.results__count {
-  margin: 0;
-  font-weight: 600;
+/* Le cadre déborde légèrement à gauche et à droite pour laisser la place aux
+   animations de survol sans décaler l'alignement des cartes. */
+.results__frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-inline: -2rem -1.5rem;
 }
 
-.results__notice {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--color-muted);
+.results__scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.75rem 1.5rem 2.5rem 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c4 transparent;
+  /* Fondu en haut et en bas : indique que la liste défile */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem, #000 calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem, #000 calc(100% - 1.75rem), transparent 100%);
+}
+
+.results__scroll:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Fond : grille de points fixe (CSS) que des signaux animés parcourent (canvas, script.js) */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(27, 44, 57, 0.2) 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: -12px -12px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 40%, transparent 100%);
+  opacity: 0.85;
 }
 
 .cards {
@@ -354,25 +522,32 @@ a:hover {
   list-style: none;
 }
 
+/* La carte forme son propre contexte d'empilement : la vignette passe sous le corps. */
 .card__inner {
   position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: var(--card-offset-y) 0 0 var(--card-offset-x);
+  transform-origin: var(--spot-origin, 50% 50%);
+  /* Au retour, la carte reste au premier plan jusqu'à la fin de son trajet */
+  transition: transform 0.45s var(--ease-out), z-index 0s linear 0.45s;
 }
 
 /* Vignette patrimoniale, en partie masquée par la carte */
 .card__media {
   position: absolute;
+  z-index: -1;
   top: 0;
   left: 0;
-  width: 48%;
+  width: var(--media-width);
   height: calc(100% - var(--card-offset-y));
   overflow: hidden;
   background: var(--color-paper);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.3s ease, border-color 0.2s ease;
 }
 
 .card__media img {
@@ -381,10 +556,28 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: left top;
+  transition: object-position 0.7s var(--ease-out);
+}
+
+/* Logos (outils, documentation) : affichés en entier dans la partie visible */
+.card__media--logo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: var(--color-bg);
+}
+
+.card__media--logo img {
+  width: auto;
+  max-width: calc(100% - 1.4rem);
+  height: calc(var(--card-offset-y) - 0.9rem);
+  margin: 0.45rem 0.7rem;
+  object-fit: contain;
+  object-position: left center;
+  transition: height 0.45s var(--ease-out);
 }
 
 .card__body {
-  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -393,7 +586,7 @@ a:hover {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.2s ease, box-shadow 0.3s ease;
 }
 
 .card__body:focus-within {
@@ -401,13 +594,26 @@ a:hover {
   outline-offset: 3px;
 }
 
-.card__category {
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
   margin: 0 0 0.3rem;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.card__category {
   color: var(--color-accent);
+}
+
+.card__dates {
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
 .card__title {
@@ -420,67 +626,181 @@ a:hover {
   text-decoration: none;
 }
 
-/* Toute la carte est cliquable via le lien du titre */
+/* Toute la carte (vignette comprise) est cliquable via le lien du titre */
 .card__title a::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--radius);
+  z-index: 1;
 }
 
 .card__title a:focus-visible {
   outline: none;
 }
 
-.card--link .card__body:hover {
-  border-color: var(--color-accent);
-}
-
-.card--link .card__body:hover .card__title a {
-  color: var(--color-accent);
-  text-decoration: underline;
-}
-
 .card__description {
   margin: 0;
   color: #333;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
 }
 
 .card__footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   margin-top: auto;
   padding-top: 1.1rem;
 }
 
-.card__status {
+.card__links {
+  margin: 0;
   font-size: 0.8rem;
   color: var(--color-muted);
-  overflow-wrap: anywhere;
+}
+
+/* Lien secondaire, placé au-dessus du lien étendu de la carte */
+.card__doc {
+  position: relative;
+  z-index: 2;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.card__doc::after {
+  content: " ↗";
 }
 
 .card__badges {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 0.7rem;
-  margin: 0;
+  gap: 0.6rem;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.card__badges img {
+.card__badge img {
   display: block;
-  height: 1.75rem;
   width: auto;
-  max-width: 4.6rem;
+  max-width: var(--icon-max-width);
+  height: var(--icon-height);
+  object-fit: contain;
+}
+
+.card__tag {
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  line-height: calc(var(--icon-height) - 2px);
+  color: var(--color-muted);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+/* ---------- Survol d'une carte ----------
+   Petits écrans : simple liseré et léger soulèvement.
+   Grand écran (souris ou clavier) : mise en avant pilotée par script.js. La carte
+   vient au centre de la liste, au premier plan ; le reste est voilé et l'image sort
+   de derrière la carte pour se placer à sa gauche. */
+
+@media (hover: hover) {
+  .card--link .card__inner:hover .card__body {
+    border-color: var(--color-accent);
+  }
+
+  .card--link .card__inner:hover .card__title a {
+    color: var(--color-accent);
+  }
+}
+
+@media (hover: hover) and (max-width: 54em) {
+  .card--link .card__inner:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.card--link .card__inner:focus-within .card__body {
+  border-color: var(--color-accent);
+}
+
+/* Voile posé sur la partie visible de la liste (position fixée par script.js) */
+.cards-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none; /* les cartes voilées restent survolables */
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.has-spotlight .cards-veil {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
+.card.is-spotlit .card__inner {
+  z-index: 10;
+  transform: translate(var(--spot-x, 0), var(--spot-y, 0)) scale(var(--spot-scale, 1));
+  transition: transform 0.45s var(--ease-out), z-index 0s;
+}
+
+/* L'image glisse hors de la carte et se place entièrement à sa gauche */
+.card.is-spotlit .card__media {
+  transform: translate(calc(var(--card-offset-x) - var(--spot-gap) - 100%), var(--card-offset-y));
+  box-shadow: 0 18px 36px -22px rgba(27, 27, 27, 0.55);
+  transition-delay: 0.08s;
+}
+
+.card.is-spotlit .card__media img {
+  object-position: 50% 35%;
+}
+
+.card.is-spotlit .card__media--logo {
+  align-items: center;
+  justify-content: center;
+}
+
+.card.is-spotlit .card__media--logo img {
+  height: 32%;
+}
+
+.card.is-spotlit .card__body {
+  box-shadow: 0 22px 44px -24px rgba(27, 27, 27, 0.55);
+}
+
+.card--link.is-spotlit .card__body,
+.card--link.is-spotlit .card__media {
+  border-color: var(--color-accent);
+}
+
+.card--link.is-spotlit .card__title a {
+  color: var(--color-accent);
+}
+
+/* La zone cliquable couvre aussi l'image déplacée */
+.card.is-spotlit .card__title a::after {
+  inset: var(--card-offset-y) 0 0 calc(var(--card-offset-x) - var(--spot-gap) - var(--media-width));
 }
 
 .empty,
 .error {
   padding: 2rem 1.5rem;
   text-align: center;
+  background: var(--color-bg);
   border: 1px dashed #b5b5b5;
   border-radius: var(--radius);
 }
@@ -497,7 +817,8 @@ a:hover {
 /* ---------- Pied de page ---------- */
 
 .site-footer {
-  padding-block: 2rem 2.5rem;
+  flex: none;
+  padding-block: 1.1rem 1.25rem;
   text-align: center;
   border-top: 1px solid var(--color-border);
 }
@@ -532,68 +853,64 @@ a:hover {
   color: var(--color-muted);
 }
 
-.credits {
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-
-.credits summary {
-  display: inline-block;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.credits__list {
-  max-width: 52rem;
-  margin: 1rem auto 0;
-  padding: 0;
-  text-align: left;
-  list-style: none;
-}
-
-.credits__list li + li {
-  margin-top: 0.45rem;
-}
-
 /* ---------- Responsive ---------- */
 
+/* Une colonne : retour au défilement normal de la page (pas de zones imbriquées). */
 @media (max-width: 54em) {
+  body {
+    height: auto;
+    min-height: 100vh;
+  }
+
   .catalogue {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     grid-template-areas:
       "search"
       "facets"
       "results";
-    padding-block-start: 1.75rem;
+    align-content: start;
+    padding-block: 1.75rem 3rem;
   }
 
   .facets {
-    padding-bottom: 1.5rem;
+    overflow: visible;
+    margin-left: 0;
+    padding: 0 0 1.5rem;
     border-bottom: 1px solid var(--color-rule);
   }
 
   #facets {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 1.5rem 2rem;
     align-items: start;
+    margin-bottom: 1.5rem;
   }
 
   .facet + .facet {
     margin-top: 0;
   }
 
-  .facets__help {
-    margin-top: 1.5rem;
+  .results__frame {
+    margin-inline: 0;
+    overflow-x: clip;
+  }
+
+  .results__scroll {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    padding: 1.75rem 0 0.5rem;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
 @media (max-width: 34em) {
   :root {
     --card-offset-x: 2rem;
-    --card-offset-y: 2.25rem;
+    --card-offset-y: 2.75rem;
   }
 
   .site-header__logo img {
@@ -620,8 +937,17 @@ a:hover {
   }
 }
 
+/* Mouvements réduits : les effets s'appliquent sans animation. */
 @media (prefers-reduced-motion: reduce) {
-  .card__body {
+  .card__inner,
+  .card.is-spotlit .card__inner,
+  .card__media,
+  .card.is-spotlit .card__media,
+  .card__media img,
+  .card__media--logo img,
+  .card__body,
+  .cards-veil,
+  .has-spotlight .cards-veil {
     transition: none;
   }
 }

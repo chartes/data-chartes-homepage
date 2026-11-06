@@ -30,28 +30,31 @@
     <aside class="facets" aria-labelledby="facets-title">
       <h2 class="visually-hidden" id="facets-title">Filtres</h2>
       <div id="facets"></div>
-      <p class="facets__help">Plusieurs choix dans une même rubrique élargissent la sélection ; les rubriques se combinent entre elles.</p>
       <button class="button" type="button" id="reset" disabled>Réinitialiser les filtres</button>
     </aside>
 
     <section class="results" id="resultats" aria-labelledby="results-title" tabindex="-1">
-      <div class="results__header">
-        <h2 class="visually-hidden" id="results-title">Ressources</h2>
-        <p class="results__count" id="results-count" role="status" aria-live="polite"></p>
-        <p class="results__notice" id="catalogue-notice" hidden></p>
+      <h2 class="results__count" id="results-title"><span id="results-count" role="status" aria-live="polite"></span></h2>
+
+      <!-- Cadre fixe : le fond animé reste en place, les cartes défilent au-dessus -->
+      <div class="results__frame">
+        <canvas class="backdrop" aria-hidden="true"></canvas>
+
+        <div class="results__scroll" tabindex="0" role="region" aria-label="Liste des ressources">
+          <div class="cards-veil" aria-hidden="true"></div>
+          <ul class="cards" id="cards"></ul>
+
+          <div class="empty" id="empty-state" hidden>
+            <p>Aucune ressource ne correspond à ces critères.</p>
+            <button class="button" type="button" id="reset-empty">Réinitialiser les filtres</button>
+          </div>
+
+          <p class="error" id="load-error" hidden>
+            Le catalogue n'a pas pu être chargé. Si la page est ouverte directement depuis le disque,
+            servez le dossier avec un serveur HTTP local.
+          </p>
+        </div>
       </div>
-
-      <ul class="cards" id="cards"></ul>
-
-      <div class="empty" id="empty-state" hidden>
-        <p>Aucune ressource ne correspond à ces critères.</p>
-        <button class="button" type="button" id="reset-empty">Réinitialiser les filtres</button>
-      </div>
-
-      <p class="error" id="load-error" hidden>
-        Le catalogue n'a pas pu être chargé. Si la page est ouverte directement depuis le disque,
-        servez le dossier avec un serveur HTTP local.
-      </p>
     </section>
   </main>
 
@@ -62,10 +65,6 @@
         <li><a href="https://www.chartes.psl.eu/ecole/au-quotidien/contact">Contact</a></li>
         <li><a href="https://www.huma-num.fr/">Huma-Num</a></li>
       </ul>
-      <details class="credits">
-        <summary>Crédits iconographiques</summary>
-        <ul class="credits__list" id="credits-list"></ul>
-      </details>
     </div>
   </footer>
 
@@ -74,11 +73,11 @@
       <article class="card__inner">
         <div class="card__media"><img alt="" loading="lazy" decoding="async"></div>
         <div class="card__body">
-          <p class="card__category"></p>
+          <p class="card__meta"><span class="card__category"></span></p>
           <h3 class="card__title"></h3>
           <p class="card__description"></p>
           <div class="card__footer">
-            <span class="card__status"></span>
+            <p class="card__links"></p>
             <ul class="card__badges"></ul>
           </div>
         </div>
