@@ -22,9 +22,11 @@
   --card-offset-x: 3.25rem;
   --card-offset-y: 3.5rem;
   --media-width: 48%;
+  --description-lines: 3; /* lignes affichées avant « Voir plus » */
 
-  /* Mise en avant d'une carte : écart entre l'image et la carte */
+  /* Carte dépliée : écart entre l'image et la carte, hauteur de l'image quand elle passe au-dessus */
   --spot-gap: 16px;
+  --stack-media: 10rem;
 
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -230,7 +232,7 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* Croix « + » de la maquette ; devient « − » quand la rubrique est ouverte */
+/* Croix « + » de la maquette, affichée seulement quand la rubrique est repliée */
 .facet__toggle {
   position: relative;
   flex: none;
@@ -261,7 +263,7 @@ a:hover {
   transform: translateX(-50%);
 }
 
-.facet[open] .facet__toggle::after {
+.facet[open] .facet__toggle {
   display: none;
 }
 
@@ -485,6 +487,7 @@ a:hover {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1.75rem 1.5rem 2.5rem 2rem;
+  scrollbar-gutter: stable; /* la liste ne bouge pas quand le défilement est suspendu */
   scrollbar-width: thin;
   scrollbar-color: #c4c4c4 transparent;
   /* Fondu en haut et en bas : indique que la liste défile */
@@ -522,6 +525,11 @@ a:hover {
   list-style: none;
 }
 
+/* L'emplacement sert de référence à la carte quand elle se déplie */
+.card {
+  position: relative;
+}
+
 /* La carte forme son propre contexte d'empilement : la vignette passe sous le corps. */
 .card__inner {
   position: relative;
@@ -530,9 +538,9 @@ a:hover {
   flex-direction: column;
   height: 100%;
   padding: var(--card-offset-y) 0 0 var(--card-offset-x);
-  transform-origin: var(--spot-origin, 50% 50%);
+  transform-origin: 0 0;
   /* Au retour, la carte reste au premier plan jusqu'à la fin de son trajet */
-  transition: transform 0.45s var(--ease-out), z-index 0s linear 0.45s;
+  transition: transform 0.45s var(--ease-out), height 0.4s var(--ease-out), z-index 0s linear 0.45s;
 }
 
 /* Vignette patrimoniale, en partie masquée par la carte */
@@ -547,7 +555,8 @@ a:hover {
   background: var(--color-paper);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  transition: transform 0.45s var(--ease-out), box-shadow 0.3s ease, border-color 0.2s ease;
+  transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), height 0.45s var(--ease-out),
+    box-shadow 0.3s ease, border-color 0.2s ease;
 }
 
 .card__media img {
@@ -589,7 +598,8 @@ a:hover {
   transition: border-color 0.2s ease, box-shadow 0.3s ease;
 }
 
-.card__body:focus-within {
+.card__body:has(.card__open:focus-visible) {
+  border-color: var(--color-accent);
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -622,30 +632,53 @@ a:hover {
   line-height: 1.3;
 }
 
-.card__title a {
-  text-decoration: none;
+/* Le titre est le bouton qui déplie la carte */
+.card__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-/* Toute la carte (vignette comprise) est cliquable via le lien du titre */
-.card__title a::after {
+/* Toute la carte (vignette comprise) est cliquable via ce bouton */
+.card__open::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
 }
 
-.card__title a:focus-visible {
-  outline: none;
+.card__open:focus-visible {
+  outline: none; /* le contour est porté par le corps de la carte */
 }
 
 .card__description {
+  flex: none; /* jamais comprimée par la hauteur de la carte */
   margin: 0;
   color: #333;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  -webkit-line-clamp: var(--description-lines);
+  line-clamp: var(--description-lines);
   overflow: hidden;
+}
+
+.card__description.is-expanded {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+/* Éléments propres à la carte dépliée */
+.card__close,
+.card__more,
+.card__actions {
+  display: none;
 }
 
 .card__footer {
@@ -703,31 +736,31 @@ a:hover {
   border-radius: 999px;
 }
 
-/* ---------- Survol d'une carte ----------
-   Petits écrans : simple liseré et léger soulèvement.
-   Grand écran (souris ou clavier) : mise en avant pilotée par script.js. La carte
-   vient au centre de la liste, au premier plan ; le reste est voilé et l'image sort
-   de derrière la carte pour se placer à sa gauche. */
+/* ---------- Survol : une légère animation signale que la carte s'ouvre ---------- */
 
 @media (hover: hover) {
-  .card--link .card__inner:hover .card__body {
+  .card:not(.is-open) .card__inner:hover {
+    transform: translateY(-3px);
+    transition-duration: 0.2s;
+  }
+
+  .card:not(.is-open) .card__inner:hover .card__media {
+    transform: translate(-4px, -4px);
+    transition-duration: 0.2s;
+  }
+
+  .card:not(.is-open) .card__inner:hover .card__body {
     border-color: var(--color-accent);
   }
 
-  .card--link .card__inner:hover .card__title a {
+  .card:not(.is-open) .card__inner:hover .card__open {
     color: var(--color-accent);
   }
 }
 
-@media (hover: hover) and (max-width: 54em) {
-  .card--link .card__inner:hover {
-    transform: translateY(-3px);
-  }
-}
-
-.card--link .card__inner:focus-within .card__body {
-  border-color: var(--color-accent);
-}
+/* ---------- Carte dépliée au clic (script.js) ----------
+   La carte vient au centre de la liste, au premier plan ; le reste est voilé et l'image
+   sort de derrière la carte pour se placer à sa gauche. */
 
 /* Voile posé sur la partie visible de la liste (position fixée par script.js) */
 .cards-veil {
@@ -737,7 +770,7 @@ a:hover {
   right: 0;
   height: 0;
   z-index: 5;
-  pointer-events: none; /* les cartes voilées restent survolables */
+  pointer-events: none;
   background: rgba(255, 255, 255, 0.8);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
@@ -746,54 +779,163 @@ a:hover {
   transition: opacity 0.35s ease, visibility 0s linear 0.35s;
 }
 
-.has-spotlight .cards-veil {
+.has-open-card .cards-veil {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.35s ease;
 }
 
-.card.is-spotlit .card__inner {
+/* Défilement suspendu ; le fondu des bords ne doit pas toucher la carte centrée */
+.results__scroll.has-open-card {
+  overflow-y: hidden;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.card.is-open .card__inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
+  height: var(--open-height, auto);
   transform: translate(var(--spot-x, 0), var(--spot-y, 0)) scale(var(--spot-scale, 1));
-  transition: transform 0.45s var(--ease-out), z-index 0s;
+  transition: transform 0.45s var(--ease-out), height 0.4s var(--ease-out), z-index 0s;
 }
 
 /* L'image glisse hors de la carte et se place entièrement à sa gauche */
-.card.is-spotlit .card__media {
-  transform: translate(calc(var(--card-offset-x) - var(--spot-gap) - 100%), var(--card-offset-y));
+.card.is-open .card__media {
+  border-color: var(--color-accent);
   box-shadow: 0 18px 36px -22px rgba(27, 27, 27, 0.55);
+  transform: translate(calc(var(--card-offset-x) - var(--spot-gap) - 100%), var(--card-offset-y));
   transition-delay: 0.08s;
 }
 
-.card.is-spotlit .card__media img {
+.card.is-open .card__media img {
   object-position: 50% 35%;
 }
 
-.card.is-spotlit .card__media--logo {
+.card.is-open .card__media--logo {
   align-items: center;
   justify-content: center;
 }
 
-.card.is-spotlit .card__media--logo img {
+.card.is-open .card__media--logo img {
   height: 32%;
 }
 
-.card.is-spotlit .card__body {
+.card.is-open .card__body {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--color-accent);
   box-shadow: 0 22px 44px -24px rgba(27, 27, 27, 0.55);
 }
 
-.card--link.is-spotlit .card__body,
-.card--link.is-spotlit .card__media {
+/* Fenêtre très basse : le contenu de la carte défile */
+.card.needs-scroll .card__body {
+  overflow-y: auto;
+}
+
+/* Le bouton d'ouverture redevient un simple titre */
+.card.is-open .card__open {
+  color: var(--color-accent);
+  cursor: text;
+}
+
+.card.is-open .card__open::after {
+  content: none;
+}
+
+.card.is-open .card__meta,
+.card.is-open .card__title {
+  padding-right: 2rem; /* place de la croix */
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+.card.is-open .card__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  animation: card-reveal 0.3s ease 0.15s backwards;
+}
+
+.card.is-open .card__close:hover {
+  color: var(--color-accent);
   border-color: var(--color-accent);
 }
 
-.card--link.is-spotlit .card__title a {
+.card.is-open .card__more {
+  display: block;
+  align-self: flex-start;
+  margin-top: 0.3rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: card-reveal 0.3s ease 0.15s backwards;
+}
+
+.card.is-open .card__more[hidden] {
+  display: none;
+}
+
+.card.is-open .card__more:hover {
   color: var(--color-accent);
 }
 
-/* La zone cliquable couvre aussi l'image déplacée */
-.card.is-spotlit .card__title a::after {
-  inset: var(--card-offset-y) 0 0 calc(var(--card-offset-x) - var(--spot-gap) - var(--media-width));
+.card.is-open .card__actions {
+  display: block;
+  margin: 0.9rem 0 0;
+  animation: card-reveal 0.3s ease 0.15s backwards;
+}
+
+.card__access {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--color-accent);
+  border-radius: 6px;
+}
+
+.card__access:hover {
+  color: #fff;
+  background: #98101f;
+}
+
+/* Pas la place de mettre l'image à côté : elle passe au-dessus de la carte */
+.card.is-stacked .card__inner {
+  padding: calc(var(--stack-media) + var(--spot-gap)) 0 0;
+}
+
+.card.is-stacked .card__media {
+  width: 100%;
+  height: var(--stack-media);
+  transform: none;
 }
 
 .empty,
@@ -894,7 +1036,16 @@ a:hover {
 
   .results__frame {
     margin-inline: 0;
-    overflow-x: clip;
+  }
+
+  .is-scroll-locked {
+    overflow: hidden;
+  }
+
+  .cards-veil {
+    position: fixed;
+    inset: 0;
+    height: auto;
   }
 
   .results__scroll {
@@ -940,14 +1091,20 @@ a:hover {
 /* Mouvements réduits : les effets s'appliquent sans animation. */
 @media (prefers-reduced-motion: reduce) {
   .card__inner,
-  .card.is-spotlit .card__inner,
+  .card.is-open .card__inner,
   .card__media,
-  .card.is-spotlit .card__media,
+  .card.is-open .card__media,
   .card__media img,
   .card__media--logo img,
   .card__body,
   .cards-veil,
-  .has-spotlight .cards-veil {
+  .has-open-card .cards-veil {
     transition: none;
+  }
+
+  .card.is-open .card__close,
+  .card.is-open .card__more,
+  .card.is-open .card__actions {
+    animation: none;
   }
 }

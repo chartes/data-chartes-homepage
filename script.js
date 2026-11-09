@@ -6,6 +6,7 @@
 const DATA_URL = 'resources.json';
 const SMALL_SCREEN = window.matchMedia('(max-width: 34em)');
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+const RANGE_RESET_DURATION = 450; // ms : retour des poignées du curseur à la réinitialisation
 
 const els = {
   facets: document.getElementById('facets'),
@@ -18,11 +19,12 @@ const els = {
   empty: document.getElementById('empty-state'),
   error: document.getElementById('load-error'),
   backdrop: document.querySelector('.backdrop'),
+  scroller: document.querySelector('.results__scroll'),
   template: document.getElementById('card-template'),
 };
 
 let facets = [];       // facettes à cases à cocher
-let range = null;      // facette « Dates extrêmes » : { facet, min, max, inputs, fill, outputs }
+let range = null;      // facette « Dates extrêmes » : { facet, min, max, inputs, fill, outputs, frame }
 let items = [];        // { resource, element, haystack, period }
 
 const asArray = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
@@ -77,9 +79,10 @@ function externalLink(text, href, className) {
 
 /* ---------- Facettes ---------- */
 
-function facetShell(label) {
+// Rubrique repliable ; ouverte par défaut si resources.json l'indique (toujours repliée sur téléphone).
+function facetShell({ label, open }) {
   const details = createElement('details', 'facet');
-  details.open = !SMALL_SCREEN.matches;
+  details.open = open === true && !SMALL_SCREEN.matches;
 
   const summary = createElement('summary', 'facet__summary');
   const toggle = createElement('span', 'facet__toggle');
@@ -94,7 +97,7 @@ function facetShell(label) {
 }
 
 function renderCheckboxFacet(facet) {
-  const fieldset = facetShell(facet.label);
+  const fieldset = facetShell(facet);
   const list = createElement('ul', 'facet__options');
 
   for (const option of facet.options) {
@@ -123,7 +126,7 @@ function renderCheckboxFacet(facet) {
 
 // Double curseur : deux <input type="range"> superposés sur une même piste.
 function renderRangeFacet(facet, min, max) {
-  const fieldset = facetShell(facet.label);
+  const fieldset = facetShell(facet);
   const slider = createElement('div', 'range');
   const track = createElement('div', 'range__track');
   const fill = createElement('div', 'range__fill');
@@ -151,7 +154,9 @@ function renderRangeFacet(facet, min, max) {
   values.append(outputs[0], createElement('span', 'range__sep', '–'), outputs[1]);
 
   fieldset.append(slider, values);
-  range = { facet, min, max, inputs, fill, outputs };
+  range = { facet, min, max, inputs, fill, outputs, frame: 0 };
+  slider.addEventListener('pointerdown', stopRangeReset);
+  slider.addEventListener('keydown', stopRangeReset);
   syncRange();
 }
 
@@ -174,6 +179,43 @@ function syncRange(changed) {
   range.outputs[1].textContent = to;
   // Curseurs confondus : le curseur de début passe devant s'il est dans la moitié haute.
   minInput.style.zIndex = from > range.min + span / 2 ? 3 : 1;
+}
+
+// Interrompt le retour animé des poignées : elles restent où elles sont.
+function stopRangeReset() {
+  if (!range || !range.frame) return;
+  cancelAnimationFrame(range.frame);
+  range.frame = 0;
+  update();
+}
+
+// Ramène progressivement les poignées aux bornes ; le filtre est levé dès le départ.
+function resetRange() {
+  if (!range) return;
+  cancelAnimationFrame(range.frame);
+  range.frame = 0;
+
+  const [minInput, maxInput] = range.inputs;
+  const from = Number(minInput.value);
+  const to = Number(maxInput.value);
+  if (REDUCED_MOTION.matches || (from === range.min && to === range.max)) {
+    minInput.value = range.min;
+    maxInput.value = range.max;
+    syncRange();
+    return;
+  }
+
+  let start = null;
+  const step = (now) => {
+    start ??= now;
+    const progress = Math.min((now - start) / RANGE_RESET_DURATION, 1);
+    const eased = 1 - (1 - progress) ** 3;
+    minInput.value = Math.round(from + (range.min - from) * eased);
+    maxInput.value = Math.round(to + (range.max - to) * eased);
+    syncRange();
+    range.frame = progress < 1 ? requestAnimationFrame(step) : 0;
+  };
+  range.frame = requestAnimationFrame(step);
 }
 
 function renderFacets(allFacets, resources) {
@@ -221,13 +263,20 @@ function buildCard(resource) {
   }
   if (!meta.textContent.trim()) meta.remove();
 
-  // Titre : lien principal (nouvel onglet), étendu à toute la carte en CSS
+  // Titre : bouton qui déplie la carte, étendu à toute sa surface en CSS
   const title = card.querySelector('.card__title');
+  const opener = createElement('button', 'card__open', resource.title);
+  opener.type = 'button';
+  opener.setAttribute('aria-haspopup', 'dialog');
+  title.id = `${resource.id}-title`;
+  title.append(opener);
+
+  // Accès à la ressource, visible une fois la carte dépliée
+  const actions = card.querySelector('.card__actions');
   if (isHttpUrl(resource.url)) {
-    title.append(externalLink(resource.title, resource.url));
-    card.classList.add('card--link');
+    actions.append(externalLink('Accéder à la ressource', resource.url, 'card__access'));
   } else {
-    title.textContent = resource.title;
+    actions.remove();
   }
 
   // Lien secondaire vers la documentation (outils) ; mention si la ressource n'a pas encore de lien
@@ -247,6 +296,7 @@ function buildCard(resource) {
     description.textContent = resource.description;
   } else {
     description.remove();
+    card.querySelector('.card__more').remove();
   }
 
   // Pictogrammes (dépôt, protocole) : une icône partagée n'est affichée qu'une fois.
@@ -313,7 +363,7 @@ function currentState() {
   if (range) {
     const from = Number(range.inputs[0].value);
     const to = Number(range.inputs[1].value);
-    if (from > range.min || to < range.max) period = { from, to };
+    if (!range.frame && (from > range.min || to < range.max)) period = { from, to };
   }
   return { selected, terms, period };
 }
@@ -331,7 +381,7 @@ function matches(item, { selected, terms, period }) {
 }
 
 function update() {
-  spotlight.deactivate(); // les cartes vont bouger : aucune ne reste mise en avant
+  els.scroller.scrollTop = 0; // sans effet quand la page défile d'un bloc (une colonne)
   const state = currentState();
   let visible = 0;
 
@@ -359,134 +409,183 @@ function resetFilters() {
   els.facets.querySelectorAll('input[type="checkbox"]:checked').forEach((input) => {
     input.checked = false;
   });
-  if (range) {
-    range.inputs[0].value = range.min;
-    range.inputs[1].value = range.max;
-    syncRange();
-  }
+  resetRange();
   els.searchInput.value = '';
   update();
   els.searchInput.focus();
 }
 
-/* ---------- Mise en avant d'une carte (grand écran : survol souris ou focus clavier) ----------
-   La carte vient au centre de la partie visible de la liste, au premier plan ; un voile
-   couvre le reste et l'image se place à gauche de la carte (voir styles.css).
-   Des délais courts évitent les déclenchements involontaires quand le pointeur ne fait
-   que traverser une carte. La mise en avant tient tant que le pointeur reste sur la carte
-   ou sur son emplacement d'origine. */
+/* ---------- Carte dépliée ----------
+   Au clic, la carte vient au centre de la partie visible de la liste, au premier plan ;
+   un voile couvre le reste et l'image se place à gauche de la carte (voir styles.css).
+   Le reste de la page devient inerte le temps de la consultation : le focus reste dans
+   la carte, et la croix, Échap ou un clic à l'extérieur la referment. */
 
-const SPOTLIGHT_SCREEN = window.matchMedia('(min-width: 54.0625em)');
-const ENTER_DELAY = 120;   // ms avant la première mise en avant
-const SWITCH_DELAY = 260;  // ms avant de passer à une autre carte
-const LEAVE_DELAY = 220;   // ms avant de tout relâcher (pointeur sur un espace vide)
+const FIXED_LAYOUT = window.matchMedia('(min-width: 54.0625em)');
+const CLOSE_DURATION = 500; // ms : un peu plus que les transitions de styles.css
 
-let spotlight = { activate() {}, deactivate() {} };
-
-function setupSpotlight(scroller) {
+function setupCardDialog(scroller) {
   const veil = scroller.querySelector('.cards-veil');
+  const background = ['.skip-link', '.site-header', '.search', '.facets', '.site-footer']
+    .map((selector) => document.querySelector(selector));
   let active = null;
-  let pending;          // carte visée (ou null pour « relâcher ») en attente de délai
-  let timer = 0;
-  let quietUntil = 0;   // ignore les défilements provoqués par la mise au point
 
-  const cancel = () => {
-    clearTimeout(timer);
-    timer = 0;
-    pending = undefined;
+  const parts = (card) => ({
+    inner: card.querySelector('.card__inner'),
+    body: card.querySelector('.card__body'),
+    media: card.querySelector('.card__media'),
+    description: card.querySelector('.card__description'),
+    more: card.querySelector('.card__more'),
+    opener: card.querySelector('.card__open'),
+    close: card.querySelector('.card__close'),
+  });
+
+  const spotGap = (card) => parseFloat(getComputedStyle(card).getPropertyValue('--spot-gap')) || 16;
+
+  // Le texte complet compte-t-il plus de lignes que la troncature n'en affiche ?
+  const isTruncated = (description) => {
+    const styles = getComputedStyle(description);
+    const lines = parseInt(styles.getPropertyValue('--description-lines'), 10);
+    const lineHeight = parseFloat(styles.lineHeight);
+    description.classList.add('is-expanded');
+    const fullLines = Math.round(description.offsetHeight / lineHeight);
+    description.classList.remove('is-expanded');
+    return fullLines > lines;
   };
 
-  const deactivate = () => {
-    cancel();
-    if (!active) return;
-    active.classList.remove('is-spotlit');
-    scroller.classList.remove('has-spotlight');
-    active = null;
+  // Zone où centrer la carte : la liste sur grand écran, la fenêtre sinon.
+  const viewport = () => {
+    if (!FIXED_LAYOUT.matches) {
+      return { left: 0, top: 0, width: document.documentElement.clientWidth, height: window.innerHeight };
+    }
+    const { left, top } = scroller.getBoundingClientRect();
+    return { left, top, width: scroller.clientWidth, height: scroller.clientHeight };
   };
 
-  const activate = (card) => {
-    cancel();
-    if (!card || card === active || card.hidden) return;
-    if (active) active.classList.remove('is-spotlit');
+  // Mesure le groupe « image + carte », le centre, et anime sa hauteur depuis fromHeight.
+  const place = (card, fromHeight) => {
+    const { inner, body, media } = parts(card);
+    const view = viewport();
+    const stacked = card.classList.contains('is-stacked');
 
-    const inner = card.querySelector('.card__inner');
-    const body = card.querySelector('.card__body');
-    const media = card.querySelector('.card__media');
-    const gap = parseFloat(getComputedStyle(card).getPropertyValue('--spot-gap')) || 16;
+    card.classList.remove('needs-scroll');
+    inner.style.removeProperty('--open-height');
+    const natural = inner.offsetHeight;
 
-    // Groupe final « image + carte » dans le repère de la carte (dimensions de mise en page,
-    // insensibles aux transformations en cours).
-    const left = body.offsetLeft - gap - media.offsetWidth;
+    // Dimensions de mise en page, dans le repère de la carte (insensibles aux transformations).
+    const left = stacked ? 0 : body.offsetLeft - spotGap(card) - media.offsetWidth;
     const width = card.offsetWidth - left;
-    const height = body.offsetHeight;
-    const originX = left + width / 2;
-    const originY = body.offsetTop + height / 2;
+    const top = stacked ? 0 : body.offsetTop;
+    const groupHeight = stacked ? natural : body.offsetHeight;
+
+    const maxHeight = view.height * 0.9;
+    const scale = Math.max(0.85, Math.min(1.12, (view.width * 0.92) / width, maxHeight / groupHeight));
+    const visibleHeight = Math.min(groupHeight, maxHeight / scale);
+    card.classList.toggle('needs-scroll', visibleHeight < groupHeight);
 
     const slot = card.getBoundingClientRect();
-    const view = scroller.getBoundingClientRect();
-    const scale = Math.max(0.75, Math.min(1.12, (view.width * 0.9) / width, (view.height * 0.82) / height));
-
-    inner.style.setProperty('--spot-origin', `${originX}px ${originY}px`);
-    inner.style.setProperty('--spot-x', `${view.left + view.width / 2 - (slot.left + originX)}px`);
-    inner.style.setProperty('--spot-y', `${view.top + view.height / 2 - (slot.top + originY)}px`);
+    const x = view.left + view.width / 2 - slot.left - scale * (left + width / 2);
+    const y = view.top + view.height / 2 - slot.top - scale * (top + visibleHeight / 2);
+    inner.style.setProperty('--spot-x', `${x}px`);
+    inner.style.setProperty('--spot-y', `${y}px`);
     inner.style.setProperty('--spot-scale', scale.toFixed(3));
 
-    veil.style.top = `${scroller.scrollTop}px`;
-    veil.style.height = `${scroller.clientHeight}px`;
+    if (fromHeight !== undefined) {
+      inner.style.setProperty('--open-height', `${fromHeight}px`);
+      void inner.offsetHeight; // point de départ de la transition de hauteur
+    }
+    inner.style.setProperty('--open-height', `${natural - (groupHeight - visibleHeight)}px`);
+  };
 
-    card.classList.add('is-spotlit');
-    scroller.classList.add('has-spotlight');
+  const open = (card) => {
+    if (active || card.hidden) return;
+    const { inner, body, media, description, more, opener, close: closeButton } = parts(card);
+
+    document.documentElement.classList.add('is-scroll-locked');
+    inner.style.removeProperty('--open-height'); // efface la hauteur de l'ouverture précédente
+    card.style.height = `${card.offsetHeight}px`; // l'emplacement reste réservé dans la grille
+    const fromHeight = inner.offsetHeight;
+    const fitsSideBySide = media.offsetWidth + spotGap(card) + body.offsetWidth <= viewport().width * 0.96;
+
+    card.classList.toggle('is-stacked', !fitsSideBySide);
+    card.classList.add('is-open');
+    scroller.classList.add('has-open-card');
+    if (more) more.hidden = !isTruncated(description);
+
+    if (FIXED_LAYOUT.matches) {
+      veil.style.top = `${scroller.scrollTop}px`;
+      veil.style.height = `${scroller.clientHeight}px`;
+    } else {
+      veil.style.removeProperty('top');
+      veil.style.removeProperty('height');
+    }
+    place(card, fromHeight);
+
+    inner.setAttribute('role', 'dialog');
+    inner.setAttribute('aria-modal', 'true');
+    inner.setAttribute('aria-labelledby', card.querySelector('.card__title').id);
+    background.forEach((element) => { element.inert = true; });
+    Array.from(els.cards.children, (other) => { if (other !== card) other.inert = true; });
+    scroller.tabIndex = -1;
+    opener.tabIndex = -1;
     active = card;
-    quietUntil = performance.now() + 400;
+    closeButton.focus({ preventScroll: true });
   };
 
-  // Lance l'action après un délai, sans relancer le délai si la cible ne change pas.
-  const schedule = (target, delay) => {
-    if (timer && pending === target) return;
-    cancel();
-    pending = target;
-    timer = setTimeout(() => {
-      timer = 0;
-      if (target) activate(target);
-      else deactivate();
-    }, delay);
+  const close = () => {
+    if (!active) return;
+    const card = active;
+    active = null;
+    const { inner, description, more, opener } = parts(card);
+
+    card.classList.remove('is-open', 'is-stacked', 'needs-scroll');
+    scroller.classList.remove('has-open-card');
+    document.documentElement.classList.remove('is-scroll-locked');
+    if (more) setExpanded(description, more, false);
+
+    inner.removeAttribute('role');
+    inner.removeAttribute('aria-modal');
+    inner.removeAttribute('aria-labelledby');
+    background.forEach((element) => { element.inert = false; });
+    Array.from(els.cards.children, (other) => { other.inert = false; });
+    scroller.tabIndex = 0;
+    opener.removeAttribute('tabindex');
+    opener.focus({ preventScroll: true });
+
+    // L'emplacement n'est libéré qu'une fois la carte revenue (sauf si elle a été rouverte).
+    setTimeout(() => { if (active !== card) card.style.height = ''; }, CLOSE_DURATION);
   };
 
-  scroller.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || !SPOTLIGHT_SCREEN.matches) return;
-    const card = event.target.closest('.card');
-    if (card && card === active) cancel();
-    else if (card) schedule(card, active ? SWITCH_DELAY : ENTER_DELAY);
-    else if (active) schedule(null, LEAVE_DELAY);
-    else cancel();
+  const setExpanded = (description, more, expanded) => {
+    description.classList.toggle('is-expanded', expanded);
+    more.textContent = expanded ? 'Voir moins' : 'Voir plus';
+    more.setAttribute('aria-expanded', String(expanded));
+  };
+
+  const toggleDescription = () => {
+    const { inner, description, more } = parts(active);
+    const fromHeight = inner.offsetHeight;
+    setExpanded(description, more, !description.classList.contains('is-expanded'));
+    place(active, fromHeight);
+  };
+
+  els.cards.addEventListener('click', (event) => {
+    if (event.target.closest('.card__close')) close();
+    else if (event.target.closest('.card__more')) toggleDescription();
+    else if (event.target.closest('.card__open')) open(event.target.closest('.card'));
   });
 
-  scroller.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') schedule(null, 150);
+  // Les éléments inertes ne reçoivent pas le clic : il remonte jusqu'au document.
+  document.addEventListener('click', (event) => {
+    if (active && !parts(active).inner.contains(event.target)) close();
   });
-
-  // Clavier : la carte qui reçoit le focus est mise en avant, une fois que le navigateur
-  // l'a ramenée dans la partie visible (ce défilement suit l'événement focusin).
-  scroller.addEventListener('focusin', (event) => {
-    const card = event.target.closest('.card');
-    if (card && SPOTLIGHT_SCREEN.matches) setTimeout(() => activate(card), 0);
-  });
-
-  scroller.addEventListener('focusout', (event) => {
-    if (!scroller.contains(event.relatedTarget)) deactivate();
-  });
-
-  // Défilement, redimensionnement, Échap : la carte regagne sa place.
-  scroller.addEventListener('scroll', () => {
-    if (performance.now() > quietUntil) deactivate();
-  }, { passive: true });
-  window.addEventListener('resize', deactivate);
-  SPOTLIGHT_SCREEN.addEventListener('change', deactivate);
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') deactivate();
+    if (event.key === 'Escape') close();
   });
-
-  return { activate, deactivate };
+  window.addEventListener('resize', () => {
+    if (active) place(active);
+  });
+  FIXED_LAYOUT.addEventListener('change', close);
 }
 
 /* ---------- Fond animé : des signaux parcourent une grille de points ---------- */
@@ -627,7 +726,7 @@ async function init() {
   });
   els.reset.addEventListener('click', resetFilters);
   els.resetEmpty.addEventListener('click', resetFilters);
-  spotlight = setupSpotlight(document.querySelector('.results__scroll'));
+  setupCardDialog(els.scroller);
 
   update();
   startBackdrop(els.backdrop);

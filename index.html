@@ -70,18 +70,23 @@
 
   <template id="card-template">
     <li class="card">
-      <article class="card__inner">
+      <div class="card__inner">
         <div class="card__media"><img alt="" loading="lazy" decoding="async"></div>
-        <div class="card__body">
+        <article class="card__body">
+          <button class="card__close" type="button" aria-label="Fermer la fiche">
+            <svg viewBox="0 0 14 14" width="10" height="10" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
           <p class="card__meta"><span class="card__category"></span></p>
           <h3 class="card__title"></h3>
           <p class="card__description"></p>
+          <button class="card__more" type="button" aria-expanded="false" hidden>Voir plus</button>
+          <p class="card__actions"></p>
           <div class="card__footer">
             <p class="card__links"></p>
             <ul class="card__badges"></ul>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </li>
   </template>
 </body>

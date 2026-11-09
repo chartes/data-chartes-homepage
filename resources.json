@@ -4,6 +4,7 @@
       "id": "category",
       "field": "category",
       "label": "Catégories",
+      "open": true,
       "options": [
         { "value": "textes", "label": "Textes" },
         { "value": "images", "label": "Images" },
@@ -13,9 +14,17 @@
       ]
     },
     {
+      "id": "dates",
+      "type": "range",
+      "field": "dates",
+      "label": "Dates extrêmes",
+      "open": true
+    },
+    {
       "id": "repository",
       "field": "repositories",
       "label": "Type de dépôt",
+      "open": false,
       "options": [
         { "value": "dots", "label": "DoTS", "icon": "images/logos/dots.svg" },
         { "value": "nakala", "label": "Nakala", "icon": "images/logos/nakala.svg" },
@@ -27,16 +36,11 @@
       "id": "protocol",
       "field": "protocols",
       "label": "Protocole",
+      "open": false,
       "options": [
         { "value": "dts", "label": "DTS", "icon": "images/logos/dots.svg" },
         { "value": "iiif", "label": "IIIF", "icon": "images/logos/iiif.svg" }
       ]
-    },
-    {
-      "id": "dates",
-      "type": "range",
-      "field": "dates",
-      "label": "Dates extrêmes"
     }
   ],
   "resources": [
@@ -169,6 +173,7 @@
       "category": "outils",
       "repositories": ["github"],
       "protocols": [],
+      "tags": ["Python"],
       "url": "https://github.com/chartes/Nakalator",
       "image": { "src": "images/logos/enc-psl.svg", "fit": "logo" }
     },
