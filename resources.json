@@ -67,6 +67,196 @@
       "image": { "src": "images/textes-montferrand.jpg" }
     },
     {
+      "id": "encpos-dts",
+      "title": "Les positions des thèses de l'Ecole nationale des chartes",
+      "description": "Accès à la collection DTS du projet Les positions des thèses de l'Ecole nationale des chartes.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=ENCPOS",
+      "image": { "src": "images/textes-encpos.jpg", "source": "https://nakala.fr/10.34847/nkl.4281qp2r" }
+    },
+    {
+      "id": "corpus-dts",
+      "title": "Corpus",
+      "description": "Accès à la collection DTS du projet Corpus.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=corpus",
+      "image": { "src": "images/textes-corpus.jpg", "source": "https://commons.wikimedia.org/wiki/File:COLLECTION_DU_PARLEMENT_;_copies_et_extraits_de_registres_du_Parlement_de_Paris,_etc.,_depuis_l%27origine_jusqu%27en_1776,_provenant_des_pr%C3%A9sidents_de_Lamoignon._205_1732,_d%C3%A9c.-1733,_mai._-_btv1b525014599_(1040_of_1289).jpg" }
+    },
+    {
+      "id": "editsdepacification-dts",
+      "title": "Édits de pacification",
+      "description": "Accès à la collection DTS du projet Édits de pacification.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=editsdepacification",
+      "image": { "src": "images/textes-editsdepacification.jpg", "source": "https://elec.chartes.psl.eu/assets/edits-tCs19hBl.png" }
+    },
+    {
+      "id": "chroniqueslatines-dts",
+      "title": "Les chroniques latines de Saint-Denis",
+      "description": "Accès à la collection DTS du projet Les chroniques latines de Saint-Denis.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=chroniqueslatines",
+      "image": { "src": "images/textes-chroniqueslatines.jpg", "source": "https://commons.wikimedia.org/wiki/File:Dagobert_Ier_r%C3%A9fugi%C3%A9_%C3%A0_Saint-Denis.jpg" }
+    },
+    {
+      "id": "morchesne-dts",
+      "title": "Le formulaire d'Odart Morchesne",
+      "description": "Accès à la collection DTS du projet Le formulaire d'Odart Morchesne.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=morchesne",
+      "image": { "src": "images/textes-morchesne.jpg", "source": "https://elec.chartes.psl.eu/assets/logo_morchesne-BdsJyacN.png" }
+    },
+    {
+      "id": "interpares2-dts",
+      "title": "InterPARES 2",
+      "description": "Accès à la collection DTS du projet InterPARES 2.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=interpares2",
+      "image": { "src": "images/textes-interpares2.jpg", "source": "https://commons.wikimedia.org/wiki/File:Magnetic_tape_library_at_USDA.jpg" }
+    },
+    {
+      "id": "cjc-dts",
+      "title": "Corpus Juris Civilis",
+      "description": "Accès à la collection DTS du projet Corpus Juris Civilis.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=cjc",
+      "image": { "src": "images/textes-cjc.jpg", "source": "https://elec.chartes.psl.eu/assets/cjc_logo-C4wqaolm.svg" }
+    },
+    {
+      "id": "clem-dts",
+      "title": "Clem : Carmina latina epigraphica moderna",
+      "description": "Accès à la collection DTS du projet Clem : Carmina latina epigraphica moderna.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=clem",
+      "image": { "src": "images/images-clem.jpg" }
+    },
+    {
+      "id": "saintgermaindespres-dts",
+      "title": "Saint-Germain-des-Prés : une église médiévale au filtre du XIXe siècle",
+      "description": "Accès à la collection DTS du projet Saint-Germain-des-Prés : une église médiévale au filtre du XIXe siècle.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=saintgermaindespres",
+      "image": { "src": "images/textes-saintgermaindespres.jpg", "source": "https://elec.chartes.psl.eu/assets/stgermain3-DFdtWZkc.jpg" }
+    },
+    {
+      "id": "obituairestmont-dts",
+      "title": "L'obituaire du Saint-Mont",
+      "description": "Accès à la collection DTS du projet L'obituaire du Saint-Mont.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=obituairestmont",
+      "image": { "src": "images/textes-obituairestmont.jpg", "source": "https://elec.chartes.psl.eu/assets/obituaire_banner-gNwAFPYx.jpg" }
+    },
+    {
+      "id": "sanctoral-dts",
+      "title": "Le sanctoral dominicain",
+      "description": "Accès à la collection DTS du projet Le sanctoral dominicain.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=sanctoral",
+      "image": { "src": "images/textes-sanctoral.jpg", "source": "https://elec.chartes.psl.eu/assets/sanctoral_200-DSIxwmH5.jpg" }
+    },
+    {
+      "id": "miroir-dts",
+      "title": "Le Miroir des classiques",
+      "description": "Accès à la collection DTS du projet Le Miroir des classiques.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=miroir",
+      "image": { "src": "images/textes-miroir.jpg", "source": "https://elec.chartes.psl.eu/assets/miroir_couv-kPsMAtJg.jpg" }
+    },
+    {
+      "id": "christofle-dts",
+      "title": "L’année 1437 dans la pratique de Pierre Christofle, notaire du Châtelet d’Orléans",
+      "description": "Accès à la collection DTS du projet L’année 1437 dans la pratique de Pierre Christofle, notaire du Châtelet d’Orléans.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=christofle",
+      "image": { "src": "images/textes-christofle.jpg", "source": "https://elec.chartes.psl.eu/assets/banner_christofle-YX3eFQ5E.jpg" }
+    },
+    {
+      "id": "cartulaires-dts",
+      "title": "Cartulaires numérisés d’Île-de-France",
+      "description": "Accès à la collection DTS du projet Cartulaires numérisés d’Île-de-France.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=cartulaires",
+      "image": { "src": "images/textes-cartulaires.jpg", "source": "https://elec.chartes.psl.eu/assets/logo_cartulaires-pCoDbyIA.png" }
+    },
+    {
+      "id": "cid-dts",
+      "title": "Actes des congrès de la Commission internationale de diplomatique",
+      "description": "Accès à la collection DTS du projet Actes des congrès de la Commission internationale de diplomatique.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": "https://data.chartes.psl.eu/api/dts/collection?id=cid",
+      "image": { "src": "images/logos/cid.svg", "fit": "logo", "source": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/cid/assets/images/logo_cid.svg" }
+    },
+    {
+      "id": "ducange-dts",
+      "title": "Ducange",
+      "description": "Accès à la collection DTS du projet Ducange.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": null,
+      "image": { "src": "images/textes-ducange.jpg", "source": "https://elec.chartes.psl.eu/assets/C._du_Cange-4loAca3q.jpg" }
+    },
+    {
+      "id": "bellelay-dts",
+      "title": "Le Graduel de Bellelay",
+      "description": "Accès à la collection DTS du projet Le Graduel de Bellelay.",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": null,
+      "image": { "src": "images/textes-bellelay.jpg", "source": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/bellelay/assets/images/michiautembellelay.jpg" }
+    },
+    {
+      "id": "testaments-poilus-dts",
+      "title": "Testaments de guerre de Poilus parisiens (1914-1918)",
+      "description": "Accès à la collection DTS du projet Testaments de guerre de Poilus parisiens (1914-1918).",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": null,
+      "image": { "src": "images/textes-testaments-poilus.jpg", "source": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/testaments-poilus/assets/images/FRAN_0045_00365_ptt.jpg" }
+    },
+    {
+      "id": "delescluze-dts",
+      "title": "Édition critique des carnets de prison et de la correspondance privée d’Henri Delescluze à Belle-Île (1851-1853)",
+      "description": "Accès à la collection DTS du projet Édition critique des carnets de prison et de la correspondance privée d’Henri Delescluze à Belle-Île (1851-1853).",
+      "category": "textes",
+      "repositories": ["dots"],
+      "protocols": ["dts"],
+      "url": null,
+      "image": { "src": "images/textes-delescluze.jpg", "source": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/delescluze/assets/images/banner_delescluze.jpg" }
+    },
+    {
       "id": "endp-images",
       "title": "e-NDP",
       "description": "Images des registres de conclusions capitulaires médiévaux de Notre-Dame de Paris (1326-1504).",

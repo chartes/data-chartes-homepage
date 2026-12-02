@@ -11,6 +11,11 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000/
 ```
 
+## Pages
+
+- `index.html` : le catalogue ;
+- `legal.html` : mentions légales, liées depuis le pied de page. Elle partage `styles.css` et le bandeau de `script.js` ; penser à mettre à jour sa date de dernière mise à jour à chaque modification.
+
 ## Ajouter ou modifier une ressource
 
 Utiliser `resources.json`.
@@ -25,5 +30,5 @@ Utiliser `resources.json`.
   - `url` *(facultatif)* : destination du bouton « Accéder à la ressource » de la carte dépliée, ouverte dans un nouvel onglet. Sans `url`, la carte affiche « Lien à venir » ;
   - `docUrl` *(facultatif)* : lien « Documentation » affiché en bas de la carte (outils), ouvert dans un nouvel onglet ;
   - `tags` *(facultatif)* : étiquettes textuelles, par exemple `["Python"]` ;
-  - `image` *(facultatif)* : `{ "src": "images/…" }` pour une image patrimoniale recadrée, ou `{ "src": "images/logos/…", "fit": "logo" }` pour un logo affiché en entier.
+  - `image` *(facultatif)* : `{ "src": "images/…" }` pour une image patrimoniale recadrée, ou `{ "src": "images/logos/…", "fit": "logo" }` pour un logo affiché en entier. `source` *(facultatif, non affiché)* : adresse d'origine de l'image (notice, fichier), pour en retrouver la provenance et les droits.
 

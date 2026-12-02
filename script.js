@@ -246,9 +246,13 @@ function buildCard(resource) {
   if (resource.image && resource.image.src) {
     img.src = resource.image.src;
     if (resource.image.fit === 'logo') media.classList.add('card__media--logo');
-    img.addEventListener('error', () => img.remove(), { once: true });
+    img.addEventListener('error', () => {
+      img.remove();
+      card.classList.add('card--no-image');
+    }, { once: true });
   } else {
     img.remove(); // la vignette garde un fond neutre
+    card.classList.add('card--no-image');
   }
 
   // Catégorie et dates extrêmes
@@ -467,13 +471,16 @@ function setupCardDialog(scroller) {
     const { inner, body, media } = parts(card);
     const view = viewport();
     const stacked = card.classList.contains('is-stacked');
+    const hasImage = !card.classList.contains('card--no-image');
 
     card.classList.remove('needs-scroll');
     inner.style.removeProperty('--open-height');
     const natural = inner.offsetHeight;
 
     // Dimensions de mise en page, dans le repère de la carte (insensibles aux transformations).
-    const left = stacked ? 0 : body.offsetLeft - spotGap(card) - media.offsetWidth;
+    // Sans image, seul le corps de la carte est centré.
+    let left = 0;
+    if (!stacked) left = hasImage ? body.offsetLeft - spotGap(card) - media.offsetWidth : body.offsetLeft;
     const width = card.offsetWidth - left;
     const top = stacked ? 0 : body.offsetTop;
     const groupHeight = stacked ? natural : body.offsetHeight;
@@ -507,7 +514,7 @@ function setupCardDialog(scroller) {
     const fromHeight = inner.offsetHeight;
     const fitsSideBySide = media.offsetWidth + spotGap(card) + body.offsetWidth <= viewport().width * 0.96;
 
-    card.classList.toggle('is-stacked', !fitsSideBySide);
+    card.classList.toggle('is-stacked', !fitsSideBySide && !card.classList.contains('card--no-image'));
     card.classList.add('is-open');
     scroller.classList.add('has-open-card');
     if (more) more.hidden = !isTruncated(description);
@@ -799,4 +806,4 @@ function setupHeaderLogo() {
 }
 
 setupHeaderLogo();
-init();
+if (els.cards) init(); // les autres pages (mentions légales) n'utilisent que le bandeau
