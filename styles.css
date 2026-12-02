@@ -28,6 +28,16 @@
   --spot-gap: 16px;
   --stack-media: 10rem;
 
+  /* Bandeau : hauteur de www.chartes.psl.eu sur grand écran, fixe à toutes les largeurs */
+  --header-height: 92px;
+  --header-padding-y: 10px;
+  --header-padding-x: 24px;
+  /* Espace à droite du logo : 80px de préférence, réduit jusqu'à 24px avant
+     de passer à un logo plus petit (script.js ajoute l'écart au-delà du minimum). */
+  --header-logo-margin: 80px;
+  --header-logo-min-margin: var(--header-padding-x);
+  --header-logo-long-width: 188.25px; /* logo long (251 × 41) aux 3/4 */
+
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -116,30 +126,55 @@ a:hover {
 
 .site-header {
   flex: none;
+  height: var(--header-height);
   border-bottom: 1px solid var(--color-border);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 4vw, 3rem);
-  padding-block: 1rem;
+  gap: var(--header-logo-min-margin);
+  height: 100%;
+  padding: var(--header-padding-y) var(--header-padding-x);
 }
+
+/* Logo collé au bord gauche de l'écran : logo long tant que la place laissée au
+   titre le permet, sinon logo compact de dots-vue elec (site-header--compact).
+   Les logos ne changent jamais de taille : seule la marge à leur droite varie.
+   script.js choisit le logo et aligne le titre. */
 
 .site-header__logo {
   flex: none;
-  display: block;
+  display: flex;
+  align-items: center;
+  height: 100%;
   line-height: 0;
 }
 
-.site-header__logo img {
-  height: 4rem;
+.site-header__logo-img--long {
+  width: var(--header-logo-long-width);
+  height: auto;
+}
+
+/* Le logo compact prend toute la hauteur du bandeau, marges déduites. */
+.site-header__logo-img--small {
+  height: 100%;
   width: auto;
 }
 
+.site-header:not(.site-header--compact) .site-header__logo-img--small,
+.site-header--compact .site-header__logo-img--long {
+  display: none;
+}
+
+/* Taille fixe, jamais de retour à la ligne : au pire, points de suspension. */
 .site-header__title {
+  min-width: 0;
   margin: 0;
-  font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 2.1rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.03em;
@@ -1062,10 +1097,6 @@ a:hover {
   :root {
     --card-offset-x: 2rem;
     --card-offset-y: 2.75rem;
-  }
-
-  .site-header__logo img {
-    height: 3.5rem;
   }
 
   .search {

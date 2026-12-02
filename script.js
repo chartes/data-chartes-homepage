@@ -732,4 +732,71 @@ async function init() {
   startBackdrop(els.backdrop);
 }
 
+/* ---------- Bandeau ---------- */
+
+// Logos du bandeau, du plus grand au plus petit (tailles fixes).
+const HEADER_LOGO_VARIANTS = ['', 'site-header--compact'];
+
+// Position (bord gauche, en px dans la fenêtre) où le titre doit commencer :
+// - colonne de contenu, tant que facettes et résultats sont côte à côte ;
+// - sinon bord gauche du champ de recherche,
+//   tant que celui-ci reste à droite du libellé « Recherche » ;
+// - sinon null : le titre suit simplement le logo.
+function headerTitleTarget(title) {
+  const results = document.querySelector('.results');
+  const facets = document.querySelector('.facets');
+  const label = document.querySelector('.search__label');
+  const input = document.querySelector('.search__input');
+  if (results && facets && facets.getBoundingClientRect().right <= results.getBoundingClientRect().left) {
+    return results.getBoundingClientRect().left;
+  }
+  if (label && input && input.getBoundingClientRect().left >= label.getBoundingClientRect().right) {
+    return input.getBoundingClientRect().left;
+  }
+  return null;
+}
+
+function setupHeaderLogo() {
+  const header = document.querySelector('.site-header');
+  const inner = header && header.querySelector('.site-header__inner');
+  const logo = header && header.querySelector('.site-header__logo');
+  const title = header && header.querySelector('.site-header__title');
+  if (!inner || !logo || !title) return;
+
+  // Pour chaque logo, l'espace à sa droite descend de 80px jusqu'à 24px (titre
+  // aligné sur sa cible, ou simplement à la suite du logo) ; en dessous, on passe
+  // au logo suivant. Le logo compact est le dernier recours.
+  const fit = () => {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const preferredGap = parseFloat(rootStyle.getPropertyValue('--header-logo-margin'));
+    const target = headerTitleTarget(title);
+    const titleWidth = title.scrollWidth + 1; // scrollWidth est arrondi : 1px de sécurité
+
+    for (const [index, variant] of HEADER_LOGO_VARIANTS.entries()) {
+      header.classList.remove(...HEADER_LOGO_VARIANTS.filter(Boolean));
+      if (variant) header.classList.add(variant);
+      title.style.marginLeft = '';
+
+      // Mesures après bascule : la largeur du logo compact suit la hauteur du bandeau.
+      const style = getComputedStyle(inner);
+      const minGap = parseFloat(style.columnGap);
+      const logoRight = logo.getBoundingClientRect().right;
+      const end = inner.getBoundingClientRect().right - parseFloat(style.paddingRight);
+      const aligned = target !== null && target + titleWidth <= end;
+      const gap = aligned ? target - logoRight : Math.min(preferredGap, end - titleWidth - logoRight);
+
+      if (gap >= minGap) {
+        title.style.marginLeft = `${gap - minGap}px`;
+        return;
+      }
+      if (index === HEADER_LOGO_VARIANTS.length - 1) return; // titre tronqué au besoin
+    }
+  };
+
+  const observer = new ResizeObserver(fit);
+  [inner, ...document.querySelectorAll('.results, .search__input')].forEach((el) => observer.observe(el));
+  if (document.fonts) document.fonts.ready.then(fit);
+}
+
+setupHeaderLogo();
 init();
