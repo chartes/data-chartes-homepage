@@ -77,6 +77,30 @@ function externalLink(text, href, className) {
   return link;
 }
 
+// Petite icône « œil » vers la visionneuse IIIF (fiches Manifestes). Tracé construit
+// avec le DOM, sans innerHTML ; l'intitulé reste lisible par les lecteurs d'écran.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function viewerLink(resource) {
+  const link = externalLink('', resource.viewerUrl, 'card__viewer');
+  link.title = 'Visionner dans la visionneuse IIIF';
+  link.prepend(createElement('span', 'visually-hidden', `Visionner « ${resource.title} » dans la visionneuse IIIF`));
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  for (const [name, value] of Object.entries({
+    viewBox: '0 0 24 24', width: '16', height: '16', fill: 'none', stroke: 'currentColor',
+    'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    'aria-hidden': 'true', focusable: 'false',
+  })) svg.setAttribute(name, value);
+  const eye = document.createElementNS(SVG_NS, 'path');
+  eye.setAttribute('d', 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z');
+  const pupil = document.createElementNS(SVG_NS, 'circle');
+  for (const [name, value] of Object.entries({ cx: '12', cy: '12', r: '3' })) pupil.setAttribute(name, value);
+  svg.append(eye, pupil);
+  link.prepend(svg);
+  return link;
+}
+
 /* ---------- Facettes ---------- */
 
 // Rubrique repliable ; ouverte par défaut si resources.json l'indique (toujours repliée sur téléphone).
@@ -283,17 +307,18 @@ function buildCard(resource) {
     actions.remove();
   }
 
-  // Lien secondaire vers la documentation (outils) ; mention si la ressource n'a pas encore de lien
+  // Liens secondaires : visionneuse IIIF (manifestes), documentation (outils) ;
+  // mention si la ressource n'a pas encore de lien
   const links = card.querySelector('.card__links');
+  if (isHttpUrl(resource.viewerUrl)) links.append(viewerLink(resource));
   if (isHttpUrl(resource.docUrl)) {
     const doc = externalLink('Documentation', resource.docUrl, 'card__doc');
     doc.setAttribute('aria-label', `Documentation de ${resource.title} (nouvel onglet)`);
     links.append(doc);
   } else if (!isHttpUrl(resource.url)) {
-    links.textContent = 'Lien à venir';
-  } else {
-    links.remove();
+    links.append('Lien à venir');
   }
+  if (!links.hasChildNodes()) links.remove();
 
   const description = card.querySelector('.card__description');
   if (resource.description) {

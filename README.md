@@ -29,6 +29,7 @@ Utiliser `resources.json`.
   - `dates` *(facultatif)* : dates extrêmes, par exemple `"1326-1504"` ;
   - `url` *(facultatif)* : destination du bouton « Accéder à la ressource » de la carte dépliée, ouverte dans un nouvel onglet. Sans `url`, la carte affiche « Lien à venir » ;
   - `docUrl` *(facultatif)* : lien « Documentation » affiché en bas de la carte (outils), ouvert dans un nouvel onglet ;
+  - `viewerUrl` *(facultatif)* : petite icône « œil » en bas de la carte (manifestes), qui ouvre la visionneuse IIIF dans un nouvel onglet. La visionneuse ne sait pas encore ouvrir directement une collection : le lien mène à sa page d'accueil, où l'on choisit la collection dans la liste ;
   - `tags` *(facultatif)* : étiquettes textuelles, par exemple `["Python"]` ;
   - `image` *(facultatif)* : `{ "src": "images/…" }` pour une image patrimoniale recadrée, ou `{ "src": "images/logos/…", "fit": "logo" }` pour un logo affiché en entier. `source` *(facultatif, non affiché)* : adresse d'origine de l'image (notice, fichier), pour en retrouver la provenance et les droits.
 

@@ -507,6 +507,7 @@
       "protocols": ["iiif"],
       "dates": "1326-1504",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/endp/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-endp-ll127.jpg" }
     },
     {
@@ -518,6 +519,7 @@
       "protocols": ["iiif"],
       "dates": "1883-1887",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/ducange/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-ducange-volumes.jpg" }
     },
     {
@@ -529,6 +531,7 @@
       "protocols": ["iiif"],
       "dates": "870-1391",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-chartres-acte-1285.jpg" }
     },
     {
@@ -540,6 +543,7 @@
       "protocols": ["iiif"],
       "dates": "1914-1918",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/testaments-poilus/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-testaments-will113.jpg", "source": "https://nakala.fr/10.34847/nkl.060apa13" }
     },
     {
@@ -551,6 +555,7 @@
       "protocols": ["iiif"],
       "dates": "1160-1170",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/bellelay/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-bellelay-ms18.jpg", "source": "https://www.e-codices.unifr.ch/fr/bcj/0018/123" }
     },
     {
@@ -562,6 +567,7 @@
       "protocols": ["iiif"],
       "dates": "1851-1853",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/delescluze/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-delescluze-carnet2.jpg", "source": "https://nakala.fr/10.34847/nkl.970bx1tc" }
     },
     {
@@ -573,6 +579,7 @@
       "protocols": ["iiif"],
       "dates": "1437",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/christofle/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-christofle-octobre.jpg", "source": "https://nakala.fr/10.34847/nkl.356b9bum" }
     },
     {
@@ -584,6 +591,7 @@
       "protocols": ["iiif"],
       "dates": "1983-2012",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cid/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-cid1992-acte.jpg", "source": "https://nakala.fr/10.34847/nkl.bffc0gad" }
     },
     {
@@ -595,6 +603,7 @@
       "protocols": ["iiif"],
       "dates": "1800-1927",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/saint-germain-des-pres/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-sgp-chantier.jpg", "source": "https://nakala.fr/10.34847/nkl.671a89dn" }
     },
     {
@@ -606,6 +615,7 @@
       "protocols": ["iiif"],
       "dates": "1250-1728",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-cartulaireblanc-ll1158.jpg", "source": "https://nakala.fr/10.34847/nkl.76dcd10a" }
     },
     {
@@ -617,6 +627,7 @@
       "protocols": ["iiif"],
       "dates": "0527-1527",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-ndparis-ll77.jpg", "source": "https://nakala.fr/10.34847/nkl.ff908o44" }
     },
     {
@@ -628,6 +639,7 @@
       "protocols": ["iiif"],
       "dates": "1966-1998",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "viewerUrl": "https://iiiif-viewer-ca9d64.gitpages.huma-num.fr/",
       "image": { "src": "images/manifestes-saintmagloire-tome1.jpg", "source": "https://nakala.fr/10.34847/nkl.a2f9q0q4" }
     },
     {
