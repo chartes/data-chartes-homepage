@@ -39,7 +39,8 @@
       "open": false,
       "options": [
         { "value": "dts", "label": "DTS", "icon": "images/logos/dots.svg" },
-        { "value": "iiif", "label": "IIIF", "icon": "images/logos/iiif.svg" }
+        { "value": "iiif", "label": "IIIF", "icon": "images/logos/iiif.svg" },
+        { "value": "pdf", "label": "PDF", "icon": "images/logos/pdf.svg" }
       ]
     }
   ],
@@ -312,6 +313,192 @@
       "image": { "src": "images/images-chartres-sceau.jpg" }
     },
     {
+      "id": "sgp-pieces-images",
+      "title": "Travaux de restauration de l'église Saint-Germain-des-Prés : pièces d'archives",
+      "description": "Images pour travaux de restauration de l'église Saint-Germain-des-Prés : pièces d'archives.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1800-1927",
+      "url": "https://nakala.fr/collection/10.34847/nkl.aaf5g0j1",
+      "image": { "src": "images/images-sgp-grille.jpg", "source": "https://nakala.fr/10.34847/nkl.a4de0nvp" }
+    },
+    {
+      "id": "sgp-memoires-pdf",
+      "title": "Travaux de restauration de l'église Saint-Germain-des-Prés : mémoires et devis",
+      "description": "Fac-similés PDF pour travaux de restauration de l'église Saint-Germain-des-Prés : pièces d'archives.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["pdf"],
+      "dates": "1828-1905",
+      "url": "https://nakala.fr/collection/10.34847/nkl.d8020486",
+      "image": { "src": "images/images-sgp-memoire-menuiserie.jpg", "source": "https://nakala.fr/10.34847/nkl.8e331764" }
+    },
+    {
+      "id": "cid1983-images",
+      "title": "Landesherrliche Kanzleien im Spätmittelalter",
+      "description": "38 images de 8 articles du volume « Landesherrliche Kanzleien im Spätmittelalter » (actes du congrès de la Commission internationale de diplomatique, 1983), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": [],
+      "dates": "1126-1514",
+      "url": "https://nakala.fr/collection/10.34847/nkl.b4aeqrjh",
+      "image": { "src": "images/images-cid1983-sceau.jpg", "source": "https://nakala.fr/10.34847/nkl.00f22u94" }
+    },
+    {
+      "id": "cid1986-images",
+      "title": "Notariado público y documento privado: de los orígenes al siglo XIV",
+      "description": "389 images de 10 articles du volume « Notariado público y documento privado: de los orígenes al siglo XIV » (actes du congrès de la Commission internationale de diplomatique, 1986), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": [],
+      "dates": "0600-1466",
+      "url": "https://nakala.fr/collection/10.34847/nkl.e51dh823",
+      "image": { "src": "images/images-cid1986-planche.jpg", "source": "https://nakala.fr/10.34847/nkl.80cbtj7q" }
+    },
+    {
+      "id": "cid1991-images",
+      "title": "Diplomatique royale du Moyen Âge XIIIe-XIVe siècles",
+      "description": "98 images de 8 articles du volume « Diplomatique royale du Moyen Âge XIIIe-XIVe siècles » (actes du congrès de la Commission internationale de diplomatique, 1991), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1140-1500",
+      "url": "https://nakala.fr/collection/10.34847/nkl.74499e47",
+      "image": { "src": "images/images-cid1991-karolus.jpg", "source": "https://nakala.fr/10.34847/nkl.10bek8qp" }
+    },
+    {
+      "id": "cid1992-images",
+      "title": "Typologie der Königsurkunden [VIIe-milieu XIIIe siècle]",
+      "description": "70 images de 14 articles du volume « Typologie der Königsurkunden [VIIe-milieu XIIIe siècle] » (actes du congrès de la Commission internationale de diplomatique, 1992), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "0768-1314",
+      "url": "https://nakala.fr/collection/10.34847/nkl.c29d30x4",
+      "image": { "src": "images/images-cid1992-acte.jpg", "source": "https://nakala.fr/10.34847/nkl.f2c81sa3" }
+    },
+    {
+      "id": "cid1994-images",
+      "title": "Estudios sobre el Notariado Europeo (siglos XIV-XV)",
+      "description": "9 images de 1 article du volume « Estudios sobre el Notariado Europeo (siglos XIV-XV) » (actes du congrès de la Commission internationale de diplomatique, 1994), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1473-1474",
+      "url": "https://nakala.fr/collection/10.34847/nkl.cb2deyk4",
+      "image": { "src": "images/images-cid1994-acte-notarial.jpg", "source": "https://nakala.fr/10.34847/nkl.a00263yt" }
+    },
+    {
+      "id": "cid1996-images",
+      "title": "Papsturkunde und europäisches Urkundenwesen",
+      "description": "72 images de 8 articles du volume « Papsturkunde und europäisches Urkundenwesen » (actes du congrès de la Commission internationale de diplomatique, 1996), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1066-1500",
+      "url": "https://nakala.fr/collection/10.34847/nkl.0cd113ux",
+      "image": { "src": "images/images-cid1996-bulle.jpg", "source": "https://nakala.fr/10.34847/nkl.d8e8y7ln" }
+    },
+    {
+      "id": "cid1998-images",
+      "title": "La diplomatique urbaine en Europe au Moyen Âge",
+      "description": "16 images de 5 articles du volume « La diplomatique urbaine en Europe au Moyen Âge » (actes du congrès de la Commission internati une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1232-1449",
+      "url": "https://nakala.fr/collection/10.34847/nkl.669103i3",
+      "image": { "src": "images/images-cid1998-sceau.jpg", "source": "https://nakala.fr/10.34847/nkl.3d8ei453" }
+    },
+    {
+      "id": "cid2003-images",
+      "title": "La langue des actes",
+      "description": "11 images de 4 articles du volume « La langue des actes » (actes du congrès de la Commission internationale de diplomatique, 2003), une donnée par article.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1296-1500",
+      "url": "https://nakala.fr/collection/10.34847/nkl.6df9676u",
+      "image": { "src": "images/images-cid2003-carte.jpg", "source": "https://nakala.fr/10.34847/nkl.41c86z0z" }
+    },
+    {
+      "id": "cid2012-images",
+      "title": "Les formulaires : compilation et circulation dese médiévale et moderne",
+      "description": "2 images de 1 article duvolume « Les formulaires : compilation et circulation des modèles d'actes dans l'Europe médiévale et moderne » (actes du congrès de la Commission internationale de diplomatique, 2012.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "url": "https://nakala.fr/collection/10.34847/nkl.cc9ck6v9",
+      "image": { "src": "images/logos/cid.svg", "fit": "logo", "source": "https://github.com/chartes/dots-vue-elec-settings/blob/dev/cid/assets/images/logo_cid.svg" }
+    },
+    {
+      "id": "saintmagloire-images",
+      "title": "Chartes et documents de l'abbaye de Saint-Magloire",
+      "description": "Images des trois tomes des Chartes et documents de l'abbaye de Saint-Magloire.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1966-1998",
+      "url": "https://nakala.fr/collection/10.34847/nkl.53deqyye",
+      "image": { "src": "images/images-saintmagloire-tome2.jpg", "source": "https://nakala.fr/10.34847/nkl.7a61a8v0" }
+    },
+    {
+      "id": "christofle-images",
+      "title": "L'année 1437 du Registre de Pierre Christofle, notaire du Châtelet d'Orléans",
+      "description": "Images des folios du registre 3 E 10144 contenant les minutes de l'année 1437 du notaire Pierre Christofle.",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1437",
+      "url": "https://nakala.fr/collection/10.34847/nkl.ebcf5k89",
+      "image": { "src": "images/images-christofle-f120v.jpg", "source": "https://nakala.fr/10.34847/nkl.3455mj44" }
+    },
+    {
+      "id": "cartulaireblanc-images",
+      "title": "Cartulaire blanc de l'abbaye de Saint-Denis",
+      "description": "Images des deux tomes du Cartulaire blanc de l'abbaye de Saint-Denis (Archives nationales, LL 1157-1158) et des trois tomes de l'Inventaire général de ses chartes (Archives nationales, LL 1189-1191).",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1250-1728",
+      "url": "https://nakala.fr/collection/10.34847/nkl.9b4el93a",
+      "image": { "src": "images/images-cartulaireblanc-ll1157.jpg", "source": "https://nakala.fr/10.34847/nkl.baff6mk9" }
+    },
+    {
+      "id": "ndparis-cartulaires-images",
+      "title": "Cartulaires du chapitre de Notre-Dame de Paris, LL 76-78",
+      "description": "Images de trois cartulaires du chapitre cathédral de Notre-Dame de Paris, conservés aux Archives nationales sous les cotes LL 76 (Grand Pastoral), LL 77 (Petit Pastoral) et LL 78 (Livre noir).",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "0527-1527",
+      "url": "https://nakala.fr/collection/10.34847/nkl.cd4d9hy8",
+      "image": { "src": "images/images-ndparis-cartulaire.jpg", "source": "https://nakala.fr/10.34847/nkl.c13c7nlo" }
+    },
+    {
+      "id": "delescluze-images",
+      "title": "Carnets de prison et correspondance privée d'Henri Delescluze à Belle-Île (1851-1853)",
+      "description": "Images des deux carnets de prison et des lettres d'Henri Delescluze (Archives nationales, 494AP/1, dossiers 3 et 4).",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1851-1853",
+      "url": "https://nakala.fr/collection/10.34847/nkl.bccbmy0v",
+      "image": { "src": "images/images-delescluze-lettre.jpg", "source": "https://nakala.fr/10.34847/nkl.da87gd7p" }
+    },
+    {
+      "id": "testaments-poilus-images",
+      "title": "Testaments de guerre de Poilus parisiens (1914-1918)",
+      "description": "Images des testaments de soldats parisiens morts pour la France, déposés chez les notaires parisiens (Archives nationales, Minutier central des notaires de Paris).",
+      "category": "images",
+      "repositories": ["nakala"],
+      "protocols": ["iiif"],
+      "dates": "1914-1918",
+      "url": "https://nakala.fr/collection/10.34847/nkl.53cf1uf2",
+      "image": { "src": "images/images-testaments-enveloppe.jpg", "source": "https://nakala.fr/10.34847/nkl.d5c0wxir" }
+    },
+    {
       "id": "endp-manifestes",
       "title": "e-NDP",
       "description": "Manifestes et collection IIIF (Presentation API v3) des registres de conclusions capitulaires médiévaux de Notre-Dame de Paris (1326-1504).",
@@ -343,6 +530,105 @@
       "dates": "870-1391",
       "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
       "image": { "src": "images/manifestes-chartres-acte-1285.jpg" }
+    },
+    {
+      "id": "testaments-poilus-manifestes",
+      "title": "Testaments de guerre de Poilus parisiens (1914-1918)",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des testaments de soldats parisiens morts pour la France.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1914-1918",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/testaments-poilus/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-testaments-will113.jpg", "source": "https://nakala.fr/10.34847/nkl.060apa13" }
+    },
+    {
+      "id": "bellelay-manifestes",
+      "title": "Le Graduel de Bellelay",
+      "description": "Manifeste IIIF (Presentation API v2) du Graduel de Bellelay.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1160-1170",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/bellelay/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-bellelay-ms18.jpg", "source": "https://www.e-codices.unifr.ch/fr/bcj/0018/123" }
+    },
+    {
+      "id": "delescluze-manifestes",
+      "title": "Carnets de prison et correspondance privée d'Henri Delescluze à Belle-Île (1851-1853)",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des deux carnets de prison et des lettres d'Henri Delescluze.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1851-1853",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/delescluze/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-delescluze-carnet2.jpg", "source": "https://nakala.fr/10.34847/nkl.970bx1tc" }
+    },
+    {
+      "id": "christofle-manifestes",
+      "title": "L'année 1437 du Registre de Pierre Christofle, notaire du Châtelet d'Orléans",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des folios du registre 3 E 10144 contenant les minutes de l'année 1437.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1437",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/christofle/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-christofle-octobre.jpg", "source": "https://nakala.fr/10.34847/nkl.356b9bum" }
+    },
+    {
+      "id": "cid-manifestes",
+      "title": "Commission internationale de diplomatique",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des images des articles des volumes de la Commission internationale de diplomatique.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1983-2012",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cid/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-cid1992-acte.jpg", "source": "https://nakala.fr/10.34847/nkl.bffc0gad" }
+    },
+    {
+      "id": "saintgermaindespres-manifestes",
+      "title": "Travaux de restauration de l'église Saint-Germain-des-Prés : pièces d'archives",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des pièces d'archives reproduites dans l'édition des travaux de restauration de l'église Saint-Germain-des-Prés.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1800-1927",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/saint-germain-des-pres/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-sgp-chantier.jpg", "source": "https://nakala.fr/10.34847/nkl.671a89dn" }
+    },
+    {
+      "id": "cartulaireblanc-manifestes",
+      "title": "Cartulaire blanc de l'abbaye de Saint-Denis",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des deux tomes du Cartulaire blanc et des trois tomes de l'Inventaire général de ses chartes.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1250-1728",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-cartulaireblanc-ll1158.jpg", "source": "https://nakala.fr/10.34847/nkl.76dcd10a" }
+    },
+    {
+      "id": "ndparis-cartulaires-manifestes",
+      "title": "Cartulaires du chapitre de Notre-Dame de Paris, LL 76-78",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des trois cartulaires du chapitre cathédral de Notre-Dame de Paris.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "0527-1527",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-ndparis-ll77.jpg", "source": "https://nakala.fr/10.34847/nkl.ff908o44" }
+    },
+    {
+      "id": "saintmagloire-manifestes",
+      "title": "Chartes et documents de l'abbaye de Saint-Magloire",
+      "description": "Manifestes et collection IIIF (Presentation API v3) des pages des trois tomes des Chartes et documents de l'abbaye de Saint-Magloire.",
+      "category": "manifestes-iiif",
+      "repositories": ["gitlab-huma-num"],
+      "protocols": ["iiif"],
+      "dates": "1966-1998",
+      "url": "https://gitlab.huma-num.fr/chartes-iiif/manifests/cartulaires/-/tree/main/public/manifests?ref_type=heads",
+      "image": { "src": "images/manifestes-saintmagloire-tome1.jpg", "source": "https://nakala.fr/10.34847/nkl.a2f9q0q4" }
     },
     {
       "id": "thunderdots",
